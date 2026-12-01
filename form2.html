@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hantaleya Cafe | Form 2 — Wawancara & Penilaian</title>
+    <style>
+      :root {
+        --wine: #8b0038;
+        --wine2: #a20b48;
+        --ink: #23212a;
+        --muted: #6d6875;
+        --line: #e7e2e8;
+        --bg: #f6f4f7;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      header {
+        background: linear-gradient(120deg, #72002e, var(--wine2));
+        color: #fff;
+        padding: 22px clamp(18px, 5vw, 60px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      header .eyebrow {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        opacity: 0.85;
+      }
+      header h1 {
+        margin: 4px 0;
+        font-size: clamp(20px, 3.2vw, 28px);
+      }
+      header p {
+        margin: 0;
+        opacity: 0.86;
+        font-size: 14px;
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn-nav {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .btn-nav:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .btn-logout {
+        background: #fff;
+        color: var(--wine);
+        border: 0;
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      #appContent {
+        display: none;
+      }
+      main {
+        max-width: 1080px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .selector-banner {
+        background: #fff;
+        border: 1px solid #d8c3ce;
+        padding: 14px 18px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .selector-banner select {
+        max-width: 360px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 22px #25132b0a;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 16px;
+        border-bottom: 2px solid var(--wine);
+        padding-bottom: 9px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 18px 0 8px;
+        color: var(--wine);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        width: 100%;
+        border: 1px solid #d8d2dd;
+        border-radius: 9px;
+        padding: 10px 12px;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+      }
+      input[readonly] {
+        background: #f9f7fa;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--wine);
+        box-shadow: 0 0 0 3px #8b003814;
+      }
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .question {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .question:last-child {
+        border: 0;
+      }
+      .qhead {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .qnum {
+        background: #f8eaf0;
+        color: var(--wine);
+        font-weight: 800;
+        border-radius: 7px;
+        padding: 3px 9px;
+      }
+      .qtext {
+        font-weight: 600;
+        flex: 1;
+      }
+      .score {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 8px 0;
+      }
+      .score label {
+        margin: 0;
+        font-weight: 500;
+      }
+      .score input {
+        display: none;
+      }
+      .score label span {
+        display: block;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      .score input:checked + span {
+        background: var(--wine);
+        color: white;
+        border-color: var(--wine);
+      }
+      .qmeta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .qarea {
+        min-height: 68px;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .metric {
+        background: #f9f5f8;
+        border-radius: 12px;
+        padding: 14px;
+        border: 1px solid #eee1e8;
+      }
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        color: var(--wine);
+        margin-top: 2px;
+      }
+      .auto-rec-box {
+        background: #fdf6f9;
+        border: 1.5px solid var(--wine);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .auto-rec-box strong {
+        font-size: 16px;
+        color: var(--wine);
+      }
+      .print-text {
+        display: none;
+      }
+      .print-doc-header {
+        display: none;
+      }
+      .print-signature-wrapper {
+        display: none;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .primary {
+        background: var(--wine);
+        color: white;
+      }
+      .primary:hover {
+        background: #72002e;
+      }
+      .secondary {
+        background: #eee9f1;
+        color: var(--ink);
+      }
+      .secondary:hover {
+        background: #e2dae7;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 26px 15px;
+        font-size: 13px;
+      }
+      footer b {
+        color: var(--wine);
+      }
+      @media (max-width: 720px) {
+        .grid,
+        .grid-3,
+        .results {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+      }
+
+      /* FORMAT CETAK PDF A4 DOKUMEN WAWANCARA FORM 2 */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 10mm 12mm;
+        }
+        body {
+          background: white;
+          font-size: 10.5px;
+          line-height: 1.35;
+          color: #111;
+        }
+        header,
+        .nav-bar,
+        .selector-banner,
+        .actions,
+        .screen-signature-section,
+        footer {
+          display: none !important;
+        }
+        #appContent {
+          display: block !important;
+        }
+        .print-doc-header {
+          display: flex !important;
+          justify-content: space-between;
+          align-items: flex-end;
+          border-bottom: 2.5px solid var(--wine);
+          padding-bottom: 8px;
+          margin-bottom: 10px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .print-doc-header .brand {
+          font-size: 18px;
+          font-weight: 800;
+          color: var(--wine);
+          letter-spacing: 0.04em;
+        }
+        .print-doc-header .doc-title {
+          font-size: 13px;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #222;
+        }
+        .print-doc-header .doc-sub {
+          font-size: 10px;
+          color: #555;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+          max-width: 100%;
+        }
+        .panel {
+          box-shadow: none;
+          border: 1px solid #bbb;
+          border-radius: 6px;
+          padding: 10px 12px;
+          margin: 0 0 8px 0;
+          break-inside: auto;
+        }
+        h2 {
+          font-size: 12px;
+          margin: 0 0 8px;
+          padding-bottom: 4px;
+          border-bottom: 1.5px solid var(--wine);
+          color: var(--wine);
+          break-after: avoid;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        h3 {
+          font-size: 11px;
+          margin: 10px 0 5px;
+          break-after: avoid;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px 12px;
+        }
+        .results {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+        label {
+          font-size: 9.5px;
+          margin-bottom: 2px;
+        }
+        input {
+          padding: 4px 7px;
+          font-size: 10.5px;
+          border-radius: 4px;
+          border: 1px solid #bbb;
+        }
+        textarea {
+          display: none !important;
+        }
+        .print-text {
+          display: block;
+          border: 1px solid #bbb;
+          border-radius: 4px;
+          padding: 5px 8px;
+          min-height: 22px;
+          white-space: pre-wrap;
+          background: #fafafa;
+          font-size: 10px;
+        }
+        .question {
+          padding: 6px 0;
+          break-inside: avoid;
+        }
+        .score {
+          margin: 4px 0;
+        }
+        .score label span {
+          padding: 2px 8px;
+          font-size: 9.5px;
+        }
+        .score input:checked + span {
+          background: var(--wine) !important;
+          color: #fff !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .metric {
+          padding: 7px 10px;
+          border: 1px solid #ccc;
+        }
+        .metric strong {
+          font-size: 14px;
+        }
+        .auto-rec-box {
+          padding: 8px 12px;
+          border: 1.5px solid var(--wine);
+          break-inside: avoid;
+        }
+        .closing-panel {
+          break-inside: avoid;
+        }
+        /* BLOK TANDA TANGAN RESMI SAAT PRINT */
+        .print-signature-wrapper {
+          display: flex !important;
+          justify-content: flex-end;
+          margin-top: 14px;
+          padding-right: 12px;
+          break-inside: avoid;
+        }
+        .print-signature-box {
+          width: 240px;
+          text-align: center;
+          font-size: 10.5px;
+          line-height: 1.4;
+          color: #111;
+        }
+        .print-sig-date {
+          margin-bottom: 2px;
+        }
+        .print-sig-role {
+          font-weight: 600;
+          color: #333;
+        }
+        .print-sig-space {
+          height: 62px;
+        }
+        .print-sig-name {
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="appContent">
+      <!-- HEADER CETAK PDF KHUSUS FORM 2 -->
+      <div class="print-doc-header">
+        <div>
+          <div class="brand">HANTALEYA CAFE</div>
+          <div class="doc-sub">Formulir Evaluasi & Penilaian Wawancara</div>
+        </div>
+        <div style="text-align: right">
+          <div class="doc-title">FORM 2 — WAWANCARA & PENILAIAN</div>
+          <div class="doc-sub" id="printCandidateId">ID Kandidat: -</div>
+        </div>
+      </div>
+
+      <!-- HEADER WEBSITE -->
+      <header>
+        <div>
+          <div class="eyebrow">Hantaleya Cafe · Tahap 2</div>
+          <h1>Form 2 — Wawancara & Penilaian</h1>
+          <p>
+            Penilaian kompetensi kandidat, skor tertimbang otomatis, dan
+            rekomendasi akhir.
+          </p>
+        </div>
+        <div class="nav-bar">
+          <a href="login.html" class="btn-nav">← Menu Utama</a>
+          <a href="form1.html" id="navToForm1" class="btn-nav">← Edit Form 1</a>
+          <button type="button" class="btn-logout" id="logoutBtn">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- PILIH KANDIDAT DARI FIRESTORE -->
+        <div class="selector-banner">
+          <div>
+            <strong>Pilih Kandidat Tersimpan:</strong>
+            <div class="small">
+              Memuat otomatis identitas dari Form 1 berdasarkan ID kandidat.
+            </div>
+          </div>
+          <select id="candidateSelector">
+            <option value="">-- Memuat daftar kandidat --</option>
+          </select>
+        </div>
+
+        <form id="form2">
+          <!-- A. IDENTITAS CALON KARYAWAN -->
+          <section class="panel">
+            <h2>A. Identitas Calon Karyawan</h2>
+            <div class="grid">
+              <div>
+                <label>Nama lengkap sesuai identitas *</label>
+                <input
+                  name="fullName"
+                  id="candFullName"
+                  required
+                  placeholder="Otomatis terisi dari Form 1"
+                />
+              </div>
+              <div>
+                <label>Posisi yang dilamar *</label>
+                <input
+                  name="position"
+                  id="candPosition"
+                  required
+                  placeholder="Otomatis terisi dari Form 1"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- B. PERTANYAAN DAN SKOR WAWANCARA -->
+          <section class="panel">
+            <h2>B. Pertanyaan dan Skor Wawancara</h2>
+            <p class="small">
+              Nilai setiap pertanyaan 1–5. Bobot mengikuti formulir sumber;
+              persentase akhir dihitung otomatis.
+            </p>
+            <div id="questions"></div>
+          </section>
+
+          <!-- C, D, E & PENGESAHAN -->
+          <section class="panel closing-panel">
+            <h2>C. Rekapan Nilai Akhir Hasil Wawancara</h2>
+            <div class="results">
+              <div class="metric">
+                <span>Nilai rata-rata</span>
+                <strong id="avg">— / 5</strong>
+              </div>
+              <div class="metric">
+                <span>Skor tertimbang</span>
+                <strong id="score">— %</strong>
+              </div>
+              <div class="metric">
+                <span>Interpretasi nilai</span>
+                <strong id="interpretation" style="font-size: 16px">—</strong>
+              </div>
+            </div>
+            <p class="small" style="margin-top: 8px">
+              Klasifikasi skor: 85–100% Sangat baik / Sangat direkomendasikan;
+              75–84% Baik / Direkomendasikan; 65–74% Cukup / Dipertimbangkan; Di
+              bawah 65% Kurang / Tidak direkomendasikan.
+            </p>
+
+            <h3>D. Kesimpulan</h3>
+            <label>Catatan kesimpulan wawancara</label>
+            <textarea
+              name="conclusion"
+              placeholder="Tuliskan catatan kesimpulan hasil wawancara kandidat..."
+            ></textarea>
+
+            <h3>E. Rekomendasi (Otomatis Mengikuti Skor)</h3>
+            <div class="auto-rec-box">
+              <div>
+                <span class="small" style="display: block">
+                  Keputusan Rekomendasi Sistem:
+                </span>
+                <strong id="recommendationDisplay">
+                  Belum ada penilaian wawancara
+                </strong>
+              </div>
+              <input
+                type="hidden"
+                name="recommendation"
+                id="recommendationInput"
+              />
+            </div>
+
+            <!-- INPUT PENGESAHAN DI TAMPILAN WEB -->
+            <div class="screen-signature-section">
+              <h3>Pengesahan Petugas / Pewawancara (Form 2)</h3>
+              <p class="small" style="margin-bottom: 10px">
+                Nama, jabatan, dan tanggal di bawah akan otomatis dicetak pada
+                kolom tanda tangan dokumen PDF.
+              </p>
+              <div class="grid-3" style="margin-top: 10px">
+                <div>
+                  <label>Tanggal wawancara</label>
+                  <input name="interviewDate" type="date" />
+                </div>
+                <div>
+                  <label>Nama petugas / pewawancara</label>
+                  <input
+                    name="officer"
+                    placeholder="Nama lengkap pewawancara"
+                  />
+                </div>
+                <div>
+                  <label>Jabatan petugas</label>
+                  <input
+                    name="officerTitle"
+                    placeholder="Contoh: Supervisor / HRD"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOK TANDA TANGAN RESMI KHUSUS SAAT CETAK PDF -->
+            <div class="print-signature-wrapper">
+              <div class="print-signature-box">
+                <div class="print-sig-date" id="printSigDate">
+                  Tanggal: ..........................
+                </div>
+                <div class="print-sig-role" id="printSigRole">
+                  Pewawancara / Petugas
+                </div>
+                <div class="print-sig-space"></div>
+                <div class="print-sig-name" id="printSigName">
+                  ( .................................... )
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button class="btn primary" type="button" id="saveBtn">
+              Simpan Hasil Wawancara
+            </button>
+            <button class="btn secondary" type="button" id="pdfBtn">
+              Cetak / Download PDF Form 2
+            </button>
+            <a href="login.html" class="btn secondary">Kembali ke Menu</a>
+          </div>
+        </form>
+      </main>
+
+      <footer>
+        Created by <b>Rifki Hidayatullah Mohamad</b> · Hantaleya Cafe
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        addDoc,
+        updateDoc,
+        query,
+        orderBy,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBfi6qT4jCYHXEH-u6moHy7V8DWVoldqp0",
+        authDomain: "hantaleya-interview.firebaseapp.com",
+        projectId: "hantaleya-interview",
+        storageBucket: "hantaleya-interview.firebasestorage.app",
+        messagingSenderId: "142175959132",
+        appId: "1:142175959132:web:1264dc1e0140a942198e99",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let candidateId = urlParams.get("id") || null;
+
+      const qdata = [
+        {
+          cat: "Sikap dan Kepribadian (20%)",
+          q: "Apa hal yang menyebabkan Anda kehilangan semangat bekerja? Jika sedang tidak bersemangat, apakah hal tersebut akan memengaruhi cara Anda melayani pelanggan? Bagaimana mengatasinya?",
+          weight: 5,
+        },
+        {
+          cat: "",
+          q: "Bagaimana sikap Anda jika mendapatkan jadwal kerja pada hari atau jam yang kurang Anda sukai?",
+          weight: 5,
+        },
+        {
+          cat: "",
+          q: "Jika Anda merasa pendapat Anda lebih baik daripada keputusan atasan, apa yang akan Anda lakukan?",
+          weight: 5,
+        },
+        {
+          cat: "",
+          q: "Jika atasan memberikan tugas yang sebenarnya bukan tugas utama Anda, bagaimana Anda menyikapinya?",
+          weight: 5,
+        },
+        {
+          cat: "Kemampuan Teknis (15%)",
+          q: "Apakah Anda memiliki pengalaman kerja sebelumnya? Jika ada, apa yang Anda pelajari dari pengalaman tersebut? Jika tidak, menurut Anda apa kemampuan spesifik yang Anda miliki terkait pekerjaan yang Anda lamar?",
+          weight: 10,
+        },
+        {
+          cat: "",
+          q: "Bagaimana cara Anda memiliki kemampuan teknis tersebut?",
+          weight: 5,
+        },
+        {
+          cat: "Kedisiplinan (20%)",
+          q: "Apa yang akan Anda lakukan jika terlambat masuk kerja atau menghadapi kendala untuk hadir?",
+          weight: 10,
+        },
+        {
+          cat: "",
+          q: "Menurut Anda, apa hubungan kedisiplinan diri dengan pekerjaan yang akan Anda lamar?",
+          weight: 10,
+        },
+        {
+          cat: "Tanggung Jawab (20%)",
+          q: "Jika Anda melakukan kesalahan saat bekerja, bagaimana Anda menyikapinya?",
+          weight: 8,
+        },
+        {
+          cat: "",
+          q: "Apakah Anda bersedia bekerja dengan sistem shift, mengikuti SOP, dan menerima evaluasi kinerja?",
+          weight: 4,
+        },
+        {
+          cat: "",
+          q: "Apa kesalahan berat yang pernah Anda lakukan di tempat kerja sebelumnya? Bagaimana cara Anda mengatasinya?",
+          weight: 8,
+        },
+        {
+          cat: "Kerjasama Tim (10%)",
+          q: "Bagaimana sikap Anda jika memiliki rekan kerja yang sulit diajak bekerja sama?",
+          weight: 10,
+        },
+        {
+          cat: "",
+          q: "Apa yang akan Anda lakukan jika terjadi kesalahpahaman dengan rekan kerja?",
+          weight: 10,
+        },
+        {
+          cat: "Komunikasi & Pelayanan (15%)",
+          q: "Menurut Anda, apa arti pelayanan yang baik?",
+          weight: 5,
+        },
+        {
+          cat: "",
+          q: "Jika kafe sedang ramai dan pekerjaan menumpuk, apa yang akan Anda prioritaskan?",
+          weight: 5,
+        },
+        {
+          cat: "",
+          q: "Apa kelebihan dan kekurangan Anda dalam bekerja?",
+          weight: 5,
+        },
+      ];
+
+      const qEl = document.getElementById("questions");
+      qdata.forEach((q, i) => {
+        if (q.cat) qEl.insertAdjacentHTML("beforeend", `<h3>${q.cat}</h3>`);
+        qEl.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="question">
+            <div class="qhead">
+              <span class="qnum">${i + 1}</span>
+              <div class="qtext">${q.q}<div class="qmeta">Bobot ${q.weight}%</div></div>
+            </div>
+            <div class="score" aria-label="Nilai ${i + 1}">
+              ${[1, 2, 3, 4, 5]
+                .map(
+                  (n) =>
+                    `<label><input type="radio" name="rating_${i}" value="${n}"><span>${n}</span></label>`,
+                )
+                .join("")}
+            </div>
+            <textarea class="qarea" name="answer_${i}" placeholder="Catatan / jawaban wawancara kandidat..."></textarea>
+          </div>
+          `,
+        );
+      });
+
+      document.querySelectorAll("textarea").forEach((ta) => {
+        const div = document.createElement("div");
+        div.className = "print-text";
+        ta.insertAdjacentElement("afterend", div);
+      });
+
+      function formatTanggalIndo(dateStr) {
+        if (!dateStr) return "..........................";
+        const parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        const bulan = [
+          "Januari",
+          "Februari",
+          "Maret",
+          "April",
+          "Mei",
+          "Juni",
+          "Juli",
+          "Agustus",
+          "September",
+          "Oktober",
+          "November",
+          "Desember",
+        ];
+        const y = parts[0];
+        const m = bulan[parseInt(parts[1], 10) - 1] || parts[1];
+        const d = parseInt(parts[2], 10);
+        return `${d} ${m} ${y}`;
+      }
+
+      function syncPrintFields() {
+        document.querySelectorAll("textarea").forEach((ta) => {
+          const printBox = ta.nextElementSibling;
+          if (printBox && printBox.classList.contains("print-text")) {
+            printBox.textContent = ta.value.trim() || "-";
+          }
+        });
+
+        const f = document.getElementById("form2");
+        const dateVal = f.elements.namedItem("interviewDate").value;
+        const officerVal = f.elements.namedItem("officer").value.trim();
+        const roleVal = f.elements.namedItem("officerTitle").value.trim();
+
+        document.getElementById("printSigDate").textContent =
+          `Tanggal: ${formatTanggalIndo(dateVal)}`;
+        document.getElementById("printSigRole").textContent =
+          roleVal || "Pewawancara / Petugas";
+        document.getElementById("printSigName").textContent = officerVal
+          ? `( ${officerVal} )`
+          : "( .................................... )";
+      }
+
+      function calculate() {
+        let weighted = 0,
+          totalWeight = 0,
+          sum = 0,
+          count = 0;
+
+        qdata.forEach((q, i) => {
+          const v = Number(
+            document.querySelector(`input[name="rating_${i}"]:checked`)
+              ?.value || 0,
+          );
+          if (v) {
+            weighted += (v / 5) * q.weight;
+            totalWeight += q.weight;
+            sum += v;
+            count++;
+          }
+        });
+
+        const percent = totalWeight ? (weighted / totalWeight) * 100 : 0;
+        document.getElementById("avg").textContent = count
+          ? (sum / count).toFixed(2) + " / 5"
+          : "— / 5";
+        document.getElementById("score").textContent = totalWeight
+          ? percent.toFixed(1) + "%"
+          : "— %";
+
+        let interp = "—";
+        let recText = "";
+        if (totalWeight) {
+          if (percent >= 85) {
+            interp = "Sangat baik";
+            recText = "Sangat direkomendasikan";
+          } else if (percent >= 75) {
+            interp = "Baik";
+            recText = "Direkomendasikan";
+          } else if (percent >= 65) {
+            interp = "Cukup";
+            recText = "Dipertimbangkan";
+          } else {
+            interp = "Kurang";
+            recText = "Tidak direkomendasikan";
+          }
+        }
+
+        document.getElementById("interpretation").textContent = interp;
+        document.getElementById("recommendationDisplay").textContent =
+          totalWeight
+            ? `${interp} / ${recText} (${percent.toFixed(1)}%)`
+            : "Belum ada penilaian wawancara";
+        document.getElementById("recommendationInput").value = recText;
+
+        return {
+          percent,
+          average: count ? sum / count : null,
+          interpretation: interp,
+          recommendation: recText,
+        };
+      }
+
+      document.addEventListener("change", (e) => {
+        if (e.target.name?.startsWith("rating_")) calculate();
+      });
+
+      function updateCandidateNavigation(id) {
+        candidateId = id;
+        const navForm1 = document.getElementById("navToForm1");
+        const printIdEl = document.getElementById("printCandidateId");
+        const selector = document.getElementById("candidateSelector");
+
+        if (id) {
+          const newUrl = `${window.location.pathname}?id=${encodeURIComponent(id)}`;
+          window.history.replaceState({}, "", newUrl);
+          navForm1.href = `form1.html?id=${encodeURIComponent(id)}`;
+          printIdEl.textContent = `ID Kandidat: ${id}`;
+          if (selector) selector.value = id;
+        } else {
+          navForm1.href = "form1.html";
+          printIdEl.textContent = "ID Kandidat: Baru";
+          if (selector) selector.value = "";
+        }
+      }
+
+      async function populateCandidateSelector() {
+        const selector = document.getElementById("candidateSelector");
+        try {
+          const snap = await getDocs(
+            query(collection(db, "interviews"), orderBy("updatedAt", "desc")),
+          );
+          selector.innerHTML =
+            '<option value="">-- Pilih kandidat tersimpan --</option>';
+          snap.forEach((dSnap) => {
+            const d = dSnap.data();
+            const opt = document.createElement("option");
+            opt.value = dSnap.id;
+            opt.textContent = `${d.fullName || "(Tanpa nama)"} — ${d.position || "-"}`;
+            selector.appendChild(opt);
+          });
+          if (candidateId) {
+            selector.value = candidateId;
+          }
+        } catch (err) {
+          console.error(err);
+          selector.innerHTML =
+            '<option value="">Gagal memuat daftar kandidat</option>';
+        }
+      }
+
+      async function loadCandidate(id) {
+        const f = document.getElementById("form2");
+        if (!id) {
+          f.reset();
+          calculate();
+          updateCandidateNavigation(null);
+          return;
+        }
+
+        try {
+          const snap = await getDoc(doc(db, "interviews", id));
+          if (!snap.exists()) {
+            alert("Data kandidat tidak ditemukan.");
+            updateCandidateNavigation(null);
+            return;
+          }
+          const data = snap.data();
+          f.reset();
+
+          document.getElementById("candFullName").value = data.fullName || "";
+          document.getElementById("candPosition").value = data.position || "";
+
+          if (Array.isArray(data.questions)) {
+            data.questions.forEach((q, i) => {
+              if (q.rating) {
+                const r = document.querySelector(
+                  `input[name="rating_${i}"][value="${q.rating}"]`,
+                );
+                if (r) r.checked = true;
+              }
+              const a = document.querySelector(`[name="answer_${i}"]`);
+              if (a) a.value = q.answer || "";
+            });
+          }
+
+          if (data.conclusion) {
+            f.elements.namedItem("conclusion").value = data.conclusion;
+          }
+          if (data.interviewDate) {
+            f.elements.namedItem("interviewDate").value = data.interviewDate;
+          }
+          if (data.officer) {
+            f.elements.namedItem("officer").value = data.officer;
+          }
+          if (data.officerTitle) {
+            f.elements.namedItem("officerTitle").value = data.officerTitle;
+          }
+
+          calculate();
+          updateCandidateNavigation(id);
+        } catch (err) {
+          console.error(err);
+          alert("Gagal memuat data wawancara kandidat.");
+        }
+      }
+
+      function collectForm2Data() {
+        const f = document.getElementById("form2");
+        const fd = new FormData(f);
+        const calc = calculate();
+
+        const payload = {
+          fullName: fd.get("fullName") || "",
+          position: fd.get("position") || "",
+          questions: qdata.map((q, i) => ({
+            question: q.q,
+            weight: q.weight,
+            rating: Number(fd.get(`rating_${i}`) || 0),
+            answer: fd.get(`answer_${i}`) || "",
+          })),
+          result: {
+            percent: calc.percent,
+            average: calc.average,
+            interpretation: calc.interpretation,
+          },
+          conclusion: fd.get("conclusion") || "",
+          recommendation: calc.recommendation,
+          interviewDate: fd.get("interviewDate") || "",
+          officer: fd.get("officer") || "",
+          officerTitle: fd.get("officerTitle") || "",
+          updatedAt: new Date().toISOString(),
+        };
+
+        qdata.forEach((_, i) => {
+          payload[`rating_${i}`] = fd.get(`rating_${i}`) || "";
+          payload[`answer_${i}`] = fd.get(`answer_${i}`) || "";
+        });
+
+        return payload;
+      }
+
+      document
+        .getElementById("candidateSelector")
+        .addEventListener("change", (e) => {
+          loadCandidate(e.target.value);
+        });
+
+      document.getElementById("saveBtn").onclick = async () => {
+        const f = document.getElementById("form2");
+        if (!f.reportValidity()) return;
+
+        const data = collectForm2Data();
+        const saveBtn = document.getElementById("saveBtn");
+        saveBtn.disabled = true;
+
+        try {
+          if (candidateId) {
+            await updateDoc(doc(db, "interviews", candidateId), data);
+            alert("Hasil wawancara berhasil disimpan ke data kandidat.");
+          } else {
+            data.createdAt = new Date().toISOString();
+            const ref = await addDoc(collection(db, "interviews"), data);
+            updateCandidateNavigation(ref.id);
+            await populateCandidateSelector();
+            alert("Data kandidat & hasil wawancara baru berhasil disimpan.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Gagal menyimpan hasil wawancara.");
+        } finally {
+          saveBtn.disabled = false;
+        }
+      };
+
+      document.getElementById("pdfBtn").onclick = () => {
+        calculate();
+        syncPrintFields();
+        window.print();
+      };
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
+        document.getElementById("appContent").style.display = "block";
+        await populateCandidateSelector();
+        if (candidateId) {
+          await loadCandidate(candidateId);
+        } else {
+          calculate();
+          updateCandidateNavigation(null);
+        }
+      });
+
+      document.getElementById("logoutBtn").onclick = () => signOut(auth);
+    </script>
+  </body>
+</html>
