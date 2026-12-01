@@ -1,1 +1,654 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hantaleya Cafe | Portal Rekrutmen & Menu Utama</title>
+    <style>
+      :root {
+        --wine: #8b0038;
+        --wine2: #a20b48;
+        --ink: #23212a;
+        --muted: #6d6875;
+        --line: #e7e2e8;
+        --bg: #f6f4f7;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      /* Layar Login */
+      #loginScreen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #4b001e, var(--wine2));
+      }
+      .login-card {
+        background: #fff;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 18px;
+        padding: 32px 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      .login-card h2 {
+        border: 0;
+        padding: 0;
+        margin: 6px 0 6px;
+        font-size: 22px;
+        color: var(--ink);
+      }
+      .login-card p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .login-card .field {
+        margin-bottom: 14px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      input {
+        font: inherit;
+        width: 100%;
+        border: 1px solid #d8d2dd;
+        border-radius: 9px;
+        padding: 10px 12px;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+      }
+      input:focus {
+        border-color: var(--wine);
+        box-shadow: 0 0 0 3px #8b003814;
+      }
+      .login-error {
+        background: #fae4e9;
+        color: #8a123d;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 14px;
+        display: none;
+      }
+
+      /* Dashboard Menu Utama */
+      #menuContent {
+        display: none;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+      header {
+        background: linear-gradient(120deg, #72002e, var(--wine2));
+        color: #fff;
+        padding: 24px clamp(18px, 5vw, 60px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      header .eyebrow {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      header h1 {
+        margin: 5px 0;
+        font-size: clamp(22px, 3.5vw, 30px);
+      }
+      header p {
+        margin: 0;
+        opacity: 0.86;
+      }
+      .user-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      .btn-logout {
+        background: #fff;
+        color: var(--wine);
+        border: 0;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      main {
+        max-width: 1120px;
+        width: 100%;
+        margin: 26px auto;
+        padding: 0 16px;
+        flex: 1;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      .menu-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 5px 22px #25132b0a;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .menu-card:hover {
+        border-color: var(--wine);
+        transform: translateY(-2px);
+      }
+      .menu-badge {
+        display: inline-block;
+        background: #f8eaf0;
+        color: var(--wine);
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        width: fit-content;
+      }
+      .menu-card h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: var(--ink);
+        border: 0;
+        padding: 0;
+      }
+      .menu-card p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 22px #25132b0a;
+      }
+      .panel h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+        border-bottom: 2px solid var(--wine);
+        padding-bottom: 9px;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .search-bar {
+        margin-bottom: 14px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .primary {
+        background: var(--wine);
+        color: white;
+      }
+      .primary:hover {
+        background: #72002e;
+      }
+      .secondary {
+        background: #eee9f1;
+        color: var(--ink);
+      }
+      .secondary:hover {
+        background: #e2dae7;
+      }
+      .outline-wine {
+        background: #fdf5f8;
+        color: var(--wine);
+        border: 1px solid #e7bfd0;
+      }
+      .outline-wine:hover {
+        background: #f8eaf0;
+      }
+      .danger {
+        background: #fae4e9;
+        color: #8a123d;
+      }
+      .saved-list {
+        display: grid;
+        gap: 10px;
+      }
+      .saved-item {
+        border: 1px solid var(--line);
+        padding: 14px 16px;
+        border-radius: 12px;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        background: #fff;
+      }
+      .saved-item strong {
+        display: block;
+        font-size: 15px;
+      }
+      .saved-item small {
+        color: var(--muted);
+        display: block;
+        margin-top: 2px;
+      }
+      .status-pill {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-right: 6px;
+        background: #f1eef4;
+        color: var(--ink);
+      }
+      .status-pill.lolos {
+        background: #e3f5ea;
+        color: #146c38;
+      }
+      .status-pill.tidak {
+        background: #fae4e9;
+        color: #8a123d;
+      }
+      .status-pill.pertimbang {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .item-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 24px 15px;
+        font-size: 13px;
+      }
+      footer b {
+        color: var(--wine);
+      }
+      @media (max-width: 720px) {
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LAYAR LOGIN -->
+    <div id="loginScreen">
+      <div class="login-card">
+        <div
+          style="
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--wine);
+            font-weight: 700;
+          "
+        >
+          Hantaleya Cafe · Internal HR
+        </div>
+        <h2>Masuk ke Sistem Rekrutmen</h2>
+        <p>
+          Gunakan akun email HR yang terdaftar di Firebase untuk mengakses menu
+          utama dan data kandidat.
+        </p>
+        <div class="login-error" id="loginError"></div>
+        <form id="loginForm">
+          <div class="field">
+            <label>Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              placeholder="hr@hantaleya.com"
+            />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn primary"
+            style="width: 100%; margin-top: 6px; padding: 12px"
+          >
+            Masuk
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MENU UTAMA & DAFTAR KANDIDAT -->
+    <div id="menuContent">
+      <header>
+        <div>
+          <div class="eyebrow">Hantaleya Cafe · Recruitment System</div>
+          <h1>Portal Rekrutmen & Wawancara</h1>
+          <p>Pilih formulir atau kelola data calon karyawan yang tersimpan.</p>
+        </div>
+        <div class="user-bar">
+          <span id="userEmailDisplay">Memuat...</span>
+          <button type="button" class="btn-logout" id="logoutBtn">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div>
+              <span class="menu-badge">Tahap 1 · Administrasi</span>
+              <h2>Form 1 — Data Calon Karyawan</h2>
+              <p>
+                Input identitas pelamar, pendidikan, pengalaman kerja,
+                kelengkapan dokumen, status seleksi administrasi, dan pengesahan
+                petugas.
+              </p>
+            </div>
+            <div>
+              <a href="form1.html" class="btn primary">
+                + Input Kandidat Baru (Form 1)
+              </a>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <span class="menu-badge">Tahap 2 · Evaluasi</span>
+              <h2>Form 2 — Wawancara & Penilaian</h2>
+              <p>
+                Penilaian 16 pertanyaan wawancara berbobot, kalkulasi skor
+                otomatis, kesimpulan pewawancara, rekomendasi, dan cetak PDF.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <a href="form2.html" class="btn outline-wine">
+                Buka Form 2 Kosong
+              </a>
+              <a href="#daftarKandidatSection" class="btn secondary">
+                Pilih dari Daftar Kandidat ↓
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel" id="daftarKandidatSection">
+          <h2>Daftar Kandidat Tersimpan</h2>
+          <p class="small">
+            Pilih kandidat untuk membuka atau mengedit <b>Form 1</b> (Data &
+            Administrasi) maupun melanjutkan ke <b>Form 2</b> (Wawancara &
+            Penilaian).
+          </p>
+          <div class="search-bar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama kandidat atau posisi yang dilamar..."
+            />
+          </div>
+          <div class="saved-list" id="savedList">
+            <p class="small">Memuat data kandidat...</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Created by <b>Rifki Hidayatullah Mohamad</b> · Hantaleya Cafe
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+        deleteDoc,
+        doc,
+        query,
+        orderBy,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBfi6qT4jCYHXEH-u6moHy7V8DWVoldqp0",
+        authDomain: "hantaleya-interview.firebaseapp.com",
+        projectId: "hantaleya-interview",
+        storageBucket: "hantaleya-interview.firebasestorage.app",
+        messagingSenderId: "142175959132",
+        appId: "1:142175959132:web:1264dc1e0140a942198e99",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      let allCandidates = [];
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          document.getElementById("loginScreen").style.display = "none";
+          document.getElementById("menuContent").style.display = "flex";
+          document.getElementById("userEmailDisplay").textContent = user.email;
+          refreshList();
+        } else {
+          document.getElementById("loginScreen").style.display = "flex";
+          document.getElementById("menuContent").style.display = "none";
+        }
+      });
+
+      document.getElementById("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginError");
+        errBox.style.display = "none";
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value;
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+        } catch (err) {
+          errBox.textContent =
+            "Email atau password salah, atau akun belum terdaftar.";
+          errBox.style.display = "block";
+        }
+      };
+
+      document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function renderCandidates(list) {
+        const box = document.getElementById("savedList");
+        box.innerHTML = "";
+        if (!list.length) {
+          box.innerHTML =
+            "<p class='small'>Tidak ada data kandidat ditemukan.</p>";
+          return;
+        }
+
+        list.forEach(({ id, data: d }) => {
+          const item = document.createElement("div");
+          item.className = "saved-item";
+
+          const tanggal = d.updatedAt
+            ? new Date(d.updatedAt).toLocaleString("id-ID")
+            : "-";
+
+          let adminBadge = "";
+          if (d.adminStatus) {
+            let cls = "";
+            if (d.adminStatus === "Lolos") cls = "lolos";
+            else if (d.adminStatus === "Tidak lolos") cls = "tidak";
+            else cls = "pertimbang";
+            adminBadge = `<span class="status-pill ${cls}">Adm: ${escapeHtml(d.adminStatus)}</span>`;
+          }
+
+          const hasInterview =
+            d.result &&
+            typeof d.result.percent === "number" &&
+            d.result.average !== null;
+          const skorBadge = hasInterview
+            ? `<span class="status-pill">Skor Wawancara: ${d.result.percent.toFixed(1)}% (${escapeHtml(d.result.interpretation || "-")})</span>`
+            : `<span class="status-pill">Belum wawancara</span>`;
+
+          const left = document.createElement("div");
+          left.innerHTML = `
+            <strong>${escapeHtml(d.fullName || "(Tanpa nama)")} · ${escapeHtml(d.position || "-")}</strong>
+            <div style="margin: 4px 0;">${adminBadge}${skorBadge}</div>
+            <small>WA: ${escapeHtml(d.whatsapp || "-")} · Diperbarui: ${escapeHtml(tanggal)}</small>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const btnForm1 = document.createElement("a");
+          btnForm1.href = `form1.html?id=${encodeURIComponent(id)}`;
+          btnForm1.className = "btn secondary";
+          btnForm1.textContent = "Edit Form 1";
+
+          const btnForm2 = document.createElement("a");
+          btnForm2.href = `form2.html?id=${encodeURIComponent(id)}`;
+          btnForm2.className = "btn primary";
+          btnForm2.textContent = hasInterview ? "Edit Form 2" : "Lanjut Form 2";
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn danger";
+          btnDel.textContent = "Hapus";
+          btnDel.onclick = async () => {
+            if (
+              confirm(
+                `Hapus seluruh data kandidat "${d.fullName || "Tanpa nama"}"?`,
+              )
+            ) {
+              try {
+                await deleteDoc(doc(db, "interviews", id));
+                await refreshList();
+              } catch (err) {
+                console.error(err);
+                alert("Gagal menghapus data kandidat.");
+              }
+            }
+          };
+
+          actions.append(btnForm1, btnForm2, btnDel);
+          item.append(left, actions);
+          box.append(item);
+        });
+      }
+
+      async function refreshList() {
+        const box = document.getElementById("savedList");
+        try {
+          const snap = await getDocs(
+            query(collection(db, "interviews"), orderBy("updatedAt", "desc")),
+          );
+          allCandidates = [];
+          snap.forEach((dSnap) => {
+            allCandidates.push({ id: dSnap.id, data: dSnap.data() });
+          });
+          filterAndRender();
+        } catch (err) {
+          console.error(err);
+          box.innerHTML =
+            "<p class='small' style='color:#8a123d'>Gagal memuat data. Pastikan Firestore Rules sudah mengizinkan user yang login.</p>";
+        }
+      }
+
+      function filterAndRender() {
+        const q = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        if (!q) {
+          renderCandidates(allCandidates);
+          return;
+        }
+        const filtered = allCandidates.filter(({ data }) => {
+          const name = (data.fullName || "").toLowerCase();
+          const pos = (data.position || "").toLowerCase();
+          return name.includes(q) || pos.includes(q);
+        });
+        renderCandidates(filtered);
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", filterAndRender);
+    </script>
+  </body>
+</html>
 
