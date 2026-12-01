@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hantaleya Cafe | Form 1 — Data Calon Karyawan</title>
+    <style>
+      :root {
+        --wine: #8b0038;
+        --wine2: #a20b48;
+        --ink: #23212a;
+        --muted: #6d6875;
+        --line: #e7e2e8;
+        --bg: #f6f4f7;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      header {
+        background: linear-gradient(120deg, #72002e, var(--wine2));
+        color: #fff;
+        padding: 22px clamp(18px, 5vw, 60px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      header .eyebrow {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        opacity: 0.85;
+      }
+      header h1 {
+        margin: 4px 0;
+        font-size: clamp(20px, 3.2vw, 28px);
+      }
+      header p {
+        margin: 0;
+        opacity: 0.86;
+        font-size: 14px;
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn-nav {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .btn-nav:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .btn-logout {
+        background: #fff;
+        color: var(--wine);
+        border: 0;
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      #appContent {
+        display: none;
+      }
+      main {
+        max-width: 1040px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .edit-banner {
+        background: #eef6ff;
+        border: 1px solid #b6d4fe;
+        color: #084298;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        display: none;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 22px #25132b0a;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 16px;
+        border-bottom: 2px solid var(--wine);
+        padding-bottom: 8px;
+        color: var(--ink);
+      }
+      h3 {
+        font-size: 15px;
+        margin: 18px 0 10px;
+        color: var(--wine);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        width: 100%;
+        border: 1px solid #d8d2dd;
+        border-radius: 9px;
+        padding: 10px 12px;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--wine);
+        box-shadow: 0 0 0 3px #8b003814;
+      }
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .choices {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .choices label {
+        font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        cursor: pointer;
+      }
+      .choices input {
+        width: auto;
+      }
+      .doc-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 210px 180px;
+        gap: 12px;
+        align-items: center;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .doc-row:last-child {
+        border: 0;
+      }
+      .doc-row .doc-name {
+        font-weight: 600;
+      }
+      .doc-date-wrap {
+        display: none;
+      }
+      .doc-date-wrap.visible {
+        display: block;
+      }
+      .print-text {
+        display: none;
+      }
+      .print-doc-header {
+        display: none;
+      }
+      .print-signature-wrapper {
+        display: none;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 22px 0;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .primary {
+        background: var(--wine);
+        color: white;
+      }
+      .primary:hover {
+        background: #72002e;
+      }
+      .secondary {
+        background: #eee9f1;
+        color: var(--ink);
+      }
+      .secondary:hover {
+        background: #e2dae7;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 26px 15px;
+        font-size: 13px;
+      }
+      footer b {
+        color: var(--wine);
+      }
+      @media (max-width: 760px) {
+        .grid,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .doc-row {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+      }
+
+      /* FORMAT CETAK PDF A4 DOKUMEN ADMINISTRASI FORM 1 */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 11mm 13mm;
+        }
+        body {
+          background: white;
+          font-size: 10.5px;
+          line-height: 1.35;
+          color: #111;
+        }
+        header,
+        .nav-bar,
+        .edit-banner,
+        .actions,
+        .screen-signature-section,
+        footer {
+          display: none !important;
+        }
+        #appContent {
+          display: block !important;
+        }
+        .print-doc-header {
+          display: flex !important;
+          justify-content: space-between;
+          align-items: flex-end;
+          border-bottom: 2.5px solid var(--wine);
+          padding-bottom: 8px;
+          margin-bottom: 12px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .print-doc-header .brand {
+          font-size: 18px;
+          font-weight: 800;
+          color: var(--wine);
+          letter-spacing: 0.04em;
+        }
+        .print-doc-header .doc-title {
+          font-size: 13px;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #222;
+        }
+        .print-doc-header .doc-sub {
+          font-size: 10px;
+          color: #555;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+          max-width: 100%;
+        }
+        .panel {
+          box-shadow: none;
+          border: 1px solid #bbb;
+          border-radius: 6px;
+          padding: 10px 12px;
+          margin: 0 0 9px 0;
+          break-inside: avoid;
+        }
+        h2 {
+          font-size: 12px;
+          margin: 0 0 8px;
+          padding-bottom: 4px;
+          border-bottom: 1.5px solid var(--wine);
+          color: var(--wine);
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px 12px;
+        }
+        label {
+          font-size: 9.5px;
+          margin-bottom: 2px;
+          color: #333;
+        }
+        input,
+        select {
+          padding: 4px 7px;
+          font-size: 10.5px;
+          border-radius: 4px;
+          border: 1px solid #bbb;
+          background: #fff;
+        }
+        textarea {
+          display: none !important;
+        }
+        .print-text {
+          display: block;
+          border: 1px solid #bbb;
+          border-radius: 4px;
+          padding: 5px 8px;
+          min-height: 24px;
+          white-space: pre-wrap;
+          background: #fafafa;
+          font-size: 10.5px;
+        }
+        .choices {
+          gap: 6px;
+        }
+        .choices label {
+          padding: 3px 8px;
+          font-size: 10px;
+          border: 1px solid #bbb;
+        }
+        .doc-row {
+          grid-template-columns: 1fr 140px 130px;
+          padding: 3px 0;
+          gap: 8px;
+          break-inside: avoid;
+        }
+        .signature-panel {
+          break-inside: avoid;
+        }
+        /* BLOK TANDA TANGAN RESMI SAAT PRINT */
+        .print-signature-wrapper {
+          display: flex !important;
+          justify-content: flex-end;
+          margin-top: 14px;
+          padding-right: 12px;
+          break-inside: avoid;
+        }
+        .print-signature-box {
+          width: 240px;
+          text-align: center;
+          font-size: 10.5px;
+          line-height: 1.4;
+          color: #111;
+        }
+        .print-sig-date {
+          margin-bottom: 2px;
+        }
+        .print-sig-role {
+          font-weight: 600;
+          color: #333;
+        }
+        .print-sig-space {
+          height: 62px;
+        }
+        .print-sig-name {
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="appContent">
+      <!-- HEADER CETAK PDF KHUSUS FORM 1 -->
+      <div class="print-doc-header">
+        <div>
+          <div class="brand">HANTALEYA CAFE</div>
+          <div class="doc-sub">Formulir Rekrutmen & Seleksi Administrasi</div>
+        </div>
+        <div style="text-align: right">
+          <div class="doc-title">FORM 1 — DATA CALON KARYAWAN</div>
+          <div class="doc-sub" id="printCandidateId">ID Kandidat: Baru</div>
+        </div>
+      </div>
+
+      <!-- HEADER WEBSITE -->
+      <header>
+        <div>
+          <div class="eyebrow">Hantaleya Cafe · Tahap 1</div>
+          <h1>Form 1 — Data Calon Karyawan</h1>
+          <p>
+            Pengisian biodata pelamar, kelengkapan berkas, dan seleksi
+            administrasi.
+          </p>
+        </div>
+        <div class="nav-bar">
+          <a href="login.html" class="btn-nav">← Menu Utama</a>
+          <a href="form2.html" id="navToForm2" class="btn-nav">Ke Form 2 →</a>
+          <button type="button" class="btn-logout" id="logoutBtn">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <div class="edit-banner" id="editBanner">
+          <div>
+            <strong>Mode Edit Kandidat:</strong>
+            <span id="editingName">-</span>
+            <span class="small" id="editingIdLabel"></span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              type="button"
+              class="btn secondary"
+              style="padding: 6px 12px; font-size: 12px"
+              id="newCandidateBtn"
+            >
+              + Kandidat Baru
+            </button>
+          </div>
+        </div>
+
+        <form id="form1">
+          <!-- A & B: POSISI & IDENTITAS CALON KARYAWAN -->
+          <section class="panel">
+            <h2>A. Posisi yang Dilamar & B. Identitas Calon Karyawan</h2>
+            <div class="grid">
+              <div>
+                <label>Posisi yang dilamar *</label>
+                <select name="position" required>
+                  <option value="">Pilih posisi</option>
+                  <option>Supervisor</option>
+                  <option>Kasir Admin</option>
+                  <option>Barista</option>
+                  <option>Waitress/Waiter</option>
+                  <option>Koki</option>
+                  <option>Asisten Koki</option>
+                  <option>Kru Booth (Dpn)</option>
+                  <option>Kru Booth (Blkg)</option>
+                  <option>Steward</option>
+                </select>
+              </div>
+              <div>
+                <label>Unit / lokasi</label>
+                <input name="unit" placeholder="Hantaleya Cafe" />
+              </div>
+              <div>
+                <label>Nama lengkap sesuai identitas *</label>
+                <input name="fullName" required />
+              </div>
+              <div>
+                <label>Nama panggilan</label>
+                <input name="nickname" />
+              </div>
+              <div>
+                <label>Tempat & tanggal lahir</label>
+                <input
+                  name="birth"
+                  placeholder="Contoh: Gorontalo, 12 Mei 2001"
+                />
+              </div>
+              <div>
+                <label>Jenis kelamin</label>
+                <select name="gender">
+                  <option value="">Pilih</option>
+                  <option>Laki-laki</option>
+                  <option>Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label>Status perkawinan</label>
+                <select name="marital">
+                  <option value="">Pilih</option>
+                  <option>Belum Kawin</option>
+                  <option>Kawin</option>
+                  <option>Cerai</option>
+                </select>
+              </div>
+              <div>
+                <label>Nomor WhatsApp</label>
+                <input name="whatsapp" type="tel" placeholder="08xxxxxxxxxx" />
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label>Alamat domisili</label>
+                <textarea name="address" rows="2"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- C. PENDIDIKAN TERAKHIR -->
+          <section class="panel">
+            <h2>C. Pendidikan Terakhir</h2>
+            <div class="grid">
+              <div>
+                <label>Jenjang pendidikan</label>
+                <select name="education">
+                  <option value="">Pilih</option>
+                  <option>SMP</option>
+                  <option>SMA/SMK</option>
+                  <option>Diploma/S1</option>
+                </select>
+              </div>
+              <div>
+                <label>Nama sekolah / institusi</label>
+                <input name="school" />
+              </div>
+              <div>
+                <label>Nomor ijazah</label>
+                <input name="diploma" />
+              </div>
+            </div>
+          </section>
+
+          <!-- D. PENGALAMAN KERJA -->
+          <section class="panel">
+            <h2>D. Pengalaman Kerja</h2>
+            <div class="choices">
+              <label>
+                <input
+                  type="radio"
+                  name="experience"
+                  value="Belum pernah bekerja"
+                />
+                Belum pernah bekerja
+              </label>
+              <label>
+                <input type="radio" name="experience" value="F&B" />
+                Pernah bekerja di bidang F&B
+              </label>
+              <label>
+                <input type="radio" name="experience" value="Bidang lainnya" />
+                Pernah bekerja di bidang lainnya
+              </label>
+            </div>
+            <div class="grid" style="margin-top: 14px">
+              <div>
+                <label>Nama / alamat tempat kerja terakhir</label>
+                <textarea name="lastWork" rows="2"></textarea>
+              </div>
+              <div>
+                <label>Posisi di tempat kerja terakhir</label>
+                <input name="lastPosition" />
+              </div>
+              <div>
+                <label>Waktu / periode bekerja</label>
+                <input
+                  name="period"
+                  placeholder="Contoh: Jan 2022 - Des 2024"
+                />
+              </div>
+              <div>
+                <label>Kontak pada surat rekomendasi kerja</label>
+                <input name="referenceContact" />
+              </div>
+            </div>
+          </section>
+
+          <!-- E. KELENGKAPAN DOKUMEN -->
+          <section class="panel">
+            <h2>E. Kelengkapan Dokumen</h2>
+            <p class="small" style="margin-bottom: 10px">
+              Pilih status masing-masing dokumen. Jika memilih
+              <b>Akan dilengkapi</b>, isi tanggal target kelengkapan dokumen.
+            </p>
+            <div id="documents"></div>
+          </section>
+
+          <!-- F. STATUS SELEKSI ADMINISTRASI & PENGESAHAN PETUGAS -->
+          <section class="panel signature-panel">
+            <h2>F. Status Seleksi Administrasi & Pengesahan Petugas</h2>
+            <label>Status seleksi administrasi</label>
+            <div class="choices" style="margin-bottom: 14px">
+              <label>
+                <input type="radio" name="adminStatus" value="Lolos" />
+                Lolos
+              </label>
+              <label>
+                <input type="radio" name="adminStatus" value="Tidak lolos" />
+                Tidak lolos
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="adminStatus"
+                  value="Dipertimbangkan dengan catatan"
+                />
+                Dipertimbangkan dengan catatan
+              </label>
+            </div>
+
+            <div style="margin-bottom: 16px">
+              <label>Catatan seleksi administrasi</label>
+              <textarea
+                name="adminNotes"
+                rows="2"
+                placeholder="Catatan tambahan terkait kelengkapan berkas atau administrasi..."
+              ></textarea>
+            </div>
+
+            <!-- INPUT PENGESAHAN DI TAMPILAN WEB -->
+            <div class="screen-signature-section">
+              <h3>Pengesahan Petugas (Form 1)</h3>
+              <p class="small" style="margin-bottom: 10px">
+                Nama, jabatan, dan tanggal di bawah akan otomatis dicetak pada
+                kolom tanda tangan dokumen PDF.
+              </p>
+              <div class="grid-3">
+                <div>
+                  <label>Tanggal</label>
+                  <input name="form1Date" type="date" />
+                </div>
+                <div>
+                  <label>Nama petugas</label>
+                  <input
+                    name="form1Officer"
+                    placeholder="Nama lengkap petugas"
+                  />
+                </div>
+                <div>
+                  <label>Jabatan petugas</label>
+                  <input
+                    name="form1OfficerTitle"
+                    placeholder="Contoh: HRD / Admin"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOK TANDA TANGAN RESMI KHUSUS SAAT CETAK PDF -->
+            <div class="print-signature-wrapper">
+              <div class="print-signature-box">
+                <div class="print-sig-date" id="printSigDate">
+                  Tanggal: ..........................
+                </div>
+                <div class="print-sig-role" id="printSigRole">
+                  Petugas Administrasi
+                </div>
+                <div class="print-sig-space"></div>
+                <div class="print-sig-name" id="printSigName">
+                  ( .................................... )
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button class="btn primary" type="button" id="saveAndNextBtn">
+              Simpan & Lanjut ke Form 2 →
+            </button>
+            <button class="btn secondary" type="button" id="saveOnlyBtn">
+              Simpan Saja
+            </button>
+            <button class="btn secondary" type="button" id="pdfBtn">
+              Cetak / Download PDF Form 1
+            </button>
+            <a href="login.html" class="btn secondary">Kembali ke Menu</a>
+          </div>
+        </form>
+      </main>
+
+      <footer>
+        Created by <b>Rifki Hidayatullah Mohamad</b> · Hantaleya Cafe
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        addDoc,
+        updateDoc,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBfi6qT4jCYHXEH-u6moHy7V8DWVoldqp0",
+        authDomain: "hantaleya-interview.firebaseapp.com",
+        projectId: "hantaleya-interview",
+        storageBucket: "hantaleya-interview.firebasestorage.app",
+        messagingSenderId: "142175959132",
+        appId: "1:142175959132:web:1264dc1e0140a942198e99",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let candidateId = urlParams.get("id") || null;
+
+      const docs = [
+        "Fotocopy KTP (1 lembar)",
+        "Pas foto 4x6 warna (1 lembar)",
+        "Daftar Riwayat Hidup / CV (1 lembar)",
+        "Surat Keterangan Berbadan Sehat (1 lembar)",
+        "Kartu Keluarga",
+        "Surat Rekomendasi Kerja (jika ada)",
+        "Sertifikat Keahlian (jika ada)",
+      ];
+
+      const docsEl = document.getElementById("documents");
+      docs.forEach((d, i) => {
+        docsEl.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="doc-row">
+            <div class="doc-name">${d}</div>
+            <div>
+              <select name="doc_${i}" data-doc-index="${i}">
+                <option value="">Status dokumen</option>
+                <option value="Ada">Ada</option>
+                <option value="Tidak ada">Tidak ada</option>
+                <option value="Akan dilengkapi">Akan dilengkapi</option>
+              </select>
+            </div>
+            <div class="doc-date-wrap" id="docDateWrap_${i}">
+              <input type="date" name="docDate_${i}" title="Tanggal akan dilengkapi" />
+            </div>
+          </div>
+          `,
+        );
+      });
+
+      function toggleDocDate(index, statusValue) {
+        const wrap = document.getElementById(`docDateWrap_${index}`);
+        if (!wrap) return;
+        if (statusValue === "Akan dilengkapi") {
+          wrap.classList.add("visible");
+        } else {
+          wrap.classList.remove("visible");
+          const dateInput = wrap.querySelector("input");
+          if (dateInput) dateInput.value = "";
+        }
+      }
+
+      docsEl.addEventListener("change", (e) => {
+        if (e.target.matches("select[data-doc-index]")) {
+          const idx = e.target.getAttribute("data-doc-index");
+          toggleDocDate(idx, e.target.value);
+        }
+      });
+
+      document.querySelectorAll("textarea").forEach((ta) => {
+        const div = document.createElement("div");
+        div.className = "print-text";
+        ta.insertAdjacentElement("afterend", div);
+      });
+
+      function formatTanggalIndo(dateStr) {
+        if (!dateStr) return "..........................";
+        const parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        const bulan = [
+          "Januari",
+          "Februari",
+          "Maret",
+          "April",
+          "Mei",
+          "Juni",
+          "Juli",
+          "Agustus",
+          "September",
+          "Oktober",
+          "November",
+          "Desember",
+        ];
+        const y = parts[0];
+        const m = bulan[parseInt(parts[1], 10) - 1] || parts[1];
+        const d = parseInt(parts[2], 10);
+        return `${d} ${m} ${y}`;
+      }
+
+      function syncPrintFields() {
+        document.querySelectorAll("textarea").forEach((ta) => {
+          const printBox = ta.nextElementSibling;
+          if (printBox && printBox.classList.contains("print-text")) {
+            printBox.textContent = ta.value.trim() || "-";
+          }
+        });
+
+        const f = document.getElementById("form1");
+        const dateVal = f.elements.namedItem("form1Date").value;
+        const officerVal = f.elements.namedItem("form1Officer").value.trim();
+        const roleVal = f.elements.namedItem("form1OfficerTitle").value.trim();
+
+        document.getElementById("printSigDate").textContent =
+          `Tanggal: ${formatTanggalIndo(dateVal)}`;
+        document.getElementById("printSigRole").textContent =
+          roleVal || "Petugas Administrasi";
+        document.getElementById("printSigName").textContent = officerVal
+          ? `( ${officerVal} )`
+          : "( .................................... )";
+      }
+
+      function updateCandidateUI(id, fullName) {
+        candidateId = id;
+        const navForm2 = document.getElementById("navToForm2");
+        const banner = document.getElementById("editBanner");
+        const printIdEl = document.getElementById("printCandidateId");
+
+        if (id) {
+          const newUrl = `${window.location.pathname}?id=${encodeURIComponent(id)}`;
+          window.history.replaceState({}, "", newUrl);
+          navForm2.href = `form2.html?id=${encodeURIComponent(id)}`;
+          banner.style.display = "flex";
+          document.getElementById("editingName").textContent =
+            fullName || "(Tanpa nama)";
+          document.getElementById("editingIdLabel").textContent = `(ID: ${id})`;
+          printIdEl.textContent = `ID Kandidat: ${id}`;
+        } else {
+          navForm2.href = "form2.html";
+          banner.style.display = "none";
+          printIdEl.textContent = "ID Kandidat: Baru";
+        }
+      }
+
+      async function loadCandidate(id) {
+        try {
+          const snap = await getDoc(doc(db, "interviews", id));
+          if (!snap.exists()) {
+            alert("Data kandidat tidak ditemukan di database.");
+            updateCandidateUI(null, "");
+            return;
+          }
+          const data = snap.data();
+          const f = document.getElementById("form1");
+          f.reset();
+
+          const fields = [
+            "position",
+            "unit",
+            "fullName",
+            "nickname",
+            "birth",
+            "gender",
+            "marital",
+            "whatsapp",
+            "address",
+            "education",
+            "school",
+            "diploma",
+            "experience",
+            "lastWork",
+            "lastPosition",
+            "period",
+            "referenceContact",
+            "adminStatus",
+            "adminNotes",
+            "form1Date",
+            "form1Officer",
+            "form1OfficerTitle",
+          ];
+
+          fields.forEach((k) => {
+            const val = data[k];
+            if (val === undefined || val === null) return;
+            const el = f.elements.namedItem(k);
+            if (!el) return;
+            if (el instanceof RadioNodeList) {
+              const radio = [...el].find((x) => x.value === val);
+              if (radio) radio.checked = true;
+            } else if (el.type === "radio") {
+              el.checked = el.value === val;
+            } else {
+              el.value = val;
+            }
+          });
+
+          if (!data.form1Officer && data.officer) {
+            f.elements.namedItem("form1Officer").value = data.officer;
+          }
+          if (!data.form1OfficerTitle && data.officerTitle) {
+            f.elements.namedItem("form1OfficerTitle").value = data.officerTitle;
+          }
+
+          if (Array.isArray(data.documents)) {
+            data.documents.forEach((d, i) => {
+              const sel = f.elements.namedItem(`doc_${i}`);
+              const dateInp = f.elements.namedItem(`docDate_${i}`);
+              if (sel) {
+                sel.value = d.status || "";
+                toggleDocDate(i, d.status || "");
+              }
+              if (dateInp && d.dueDate) {
+                dateInp.value = d.dueDate;
+              }
+            });
+          }
+
+          updateCandidateUI(id, data.fullName);
+        } catch (err) {
+          console.error(err);
+          alert("Gagal memuat data kandidat dari Firebase.");
+        }
+      }
+
+      function collectForm1Data() {
+        const f = document.getElementById("form1");
+        const fd = new FormData(f);
+        const payload = {
+          position: fd.get("position") || "",
+          unit: fd.get("unit") || "",
+          fullName: fd.get("fullName") || "",
+          nickname: fd.get("nickname") || "",
+          birth: fd.get("birth") || "",
+          gender: fd.get("gender") || "",
+          marital: fd.get("marital") || "",
+          whatsapp: fd.get("whatsapp") || "",
+          address: fd.get("address") || "",
+          education: fd.get("education") || "",
+          school: fd.get("school") || "",
+          diploma: fd.get("diploma") || "",
+          experience: fd.get("experience") || "",
+          lastWork: fd.get("lastWork") || "",
+          lastPosition: fd.get("lastPosition") || "",
+          period: fd.get("period") || "",
+          referenceContact: fd.get("referenceContact") || "",
+          adminStatus: fd.get("adminStatus") || "",
+          adminNotes: fd.get("adminNotes") || "",
+          form1Date: fd.get("form1Date") || "",
+          form1Officer: fd.get("form1Officer") || "",
+          form1OfficerTitle: fd.get("form1OfficerTitle") || "",
+          documents: docs.map((d, i) => {
+            const status = fd.get(`doc_${i}`) || "";
+            const dueDate =
+              status === "Akan dilengkapi" ? fd.get(`docDate_${i}`) || "" : "";
+            return {
+              name: d,
+              status,
+              dueDate,
+            };
+          }),
+          updatedAt: new Date().toISOString(),
+        };
+
+        docs.forEach((_, i) => {
+          payload[`doc_${i}`] = fd.get(`doc_${i}`) || "";
+        });
+
+        return payload;
+      }
+
+      async function saveForm1(redirectToForm2) {
+        const f = document.getElementById("form1");
+        if (!f.reportValidity()) return;
+
+        const data = collectForm1Data();
+        const btnNext = document.getElementById("saveAndNextBtn");
+        const btnOnly = document.getElementById("saveOnlyBtn");
+        btnNext.disabled = true;
+        btnOnly.disabled = true;
+
+        try {
+          let targetId = candidateId;
+          if (targetId) {
+            await updateDoc(doc(db, "interviews", targetId), data);
+          } else {
+            data.createdAt = new Date().toISOString();
+            const ref = await addDoc(collection(db, "interviews"), data);
+            targetId = ref.id;
+          }
+
+          updateCandidateUI(targetId, data.fullName);
+
+          if (redirectToForm2) {
+            window.location.href = `form2.html?id=${encodeURIComponent(targetId)}`;
+          } else {
+            alert("Data Form 1 berhasil disimpan ke Firebase.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Gagal menyimpan data Form 1. Periksa koneksi internet Anda.");
+        } finally {
+          btnNext.disabled = false;
+          btnOnly.disabled = false;
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
+        document.getElementById("appContent").style.display = "block";
+        if (candidateId) {
+          loadCandidate(candidateId);
+        } else {
+          updateCandidateUI(null, "");
+        }
+      });
+
+      document.getElementById("logoutBtn").onclick = () => signOut(auth);
+      document.getElementById("saveAndNextBtn").onclick = () => saveForm1(true);
+      document.getElementById("saveOnlyBtn").onclick = () => saveForm1(false);
+
+      document.getElementById("pdfBtn").onclick = () => {
+        syncPrintFields();
+        window.print();
+      };
+
+      document.getElementById("newCandidateBtn").onclick = () => {
+        if (
+          confirm(
+            "Buat form untuk kandidat baru? Pastikan perubahan sebelumnya sudah disimpan.",
+          )
+        ) {
+          document.getElementById("form1").reset();
+          docs.forEach((_, i) => toggleDocDate(i, ""));
+          window.history.replaceState({}, "", window.location.pathname);
+          updateCandidateUI(null, "");
+        }
+      };
+    </script>
+  </body>
+</html>
